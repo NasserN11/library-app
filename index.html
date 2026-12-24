@@ -9,25 +9,38 @@
     <script src="script.js" defer></script>
 
     <!-- Logo -->
-    <!-- <link rel="icon" type="Logo" href=""> -->
+    <link rel="icon" type="Logo" href="img/logo-tab.png">
   </head>
   <body>
     <div class="container">
-        <div class="header"></div>
-        <div class="main">
-            <div class="main-header">
-                <div>
-                    <span class="bar"></span>
-                    <h2>My Books</h2>
-                </div>
+      <div class="header">
+        <img class="logo" src="img/logo.svg" alt="My Library logo">
+      </div>
+      <div class="main">
+        <div class="main-header">
+          <div>
+            <span class="bar"></span>
+            <h2>My Books</h2>
+          </div>
 
-                <button class="add-book-button">
-                    <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="#ffffff" d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/></svg>
-                    <span>Add new Book</span>
-                </button>
-            </div>
-            <div class="main-content">
-                <!-- <div class="book-card not-read">
+          <button class="add-book-button">
+            <svg
+              width="14"
+              height="14"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 640 640"
+            >
+              <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+              <path
+                fill="#ffffff"
+                d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"
+              />
+            </svg>
+            <span>Add new Book</span>
+          </button>
+        </div>
+        <div class="main-content">
+          <!-- <div class="book-card not-read">
                     <div class="status-bar"></div>
                     <div class="book-info">
                         <h3 class="title">Hello, world</h3>
@@ -41,8 +54,41 @@
                         </button>
                     </div>
                 </div> -->
-            </div>
         </div>
+      </div>
     </div>
+    <dialog class="my-dialog">
+      <form method="dialog" class="dialog-body">
+        <div class="form-header">
+          <h2>Add New Book</h2>
+        </div>
+        <div class="form-body">
+          <div class="form-row">
+            <input id="title" type="text" placeholder="Title" required />
+          </div>
+          <div class="form-row">
+            <input id="author" type="text" placeholder="Author" required />
+          </div>
+          <div class="form-row">
+            <input
+              id="pages"
+              type="number"
+              placeholder="Pages"
+              min="1"
+              max="10000"
+              required
+            />
+          </div>
+          <div class="form-row checkbox">
+            <input id="read" type="checkbox" />
+            <label for="">Have you read the book?</label>
+          </div>
+        </div>
+        <div class="form-buttons">
+          <button type="button" class="close-btn">Cancel</button>
+          <button type="submit" class="submit-btn">Add book</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

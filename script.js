@@ -1,4 +1,17 @@
 const container = document.querySelector(".main-content");
+const dialog = document.querySelector(".my-dialog");
+const form = document.querySelector(".dialog-body");
+const closeBtn = document.querySelector(".close-btn");
+const opentBtn = document.querySelector(".add-book-button");
+
+const titleInput = document.getElementById("title");
+const authorInput = document.getElementById("author");
+const pagesInput = document.getElementById("pages");
+const readnput = document.getElementById("read");
+
+opentBtn.addEventListener('click', () => {
+    dialog.showModal();
+});
 
 const myLibrary = [];
 
@@ -99,9 +112,25 @@ Book.prototype.toggleRead = function () {
 }
 
 
+closeBtn.addEventListener('click', () => {
+    form.reset();
+    dialog.close();
+});
 
+form.addEventListener('submit', () => {
+    const title = titleInput.value;
+    const author = authorInput.value;
+    const pages = pagesInput.value;
+    const read = readnput.checked;
 
-addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 310, true);
+    addBookToLibrary(title, author, pages, read);
+    displayBooks();
+
+    form.reset();
+});
+
+addBookToLibrary("The Last Train", "Julian Ross", 315, false);
+addBookToLibrary("Atomic Habits", "James Clear", 320, true);
 addBookToLibrary("Dune", "Frank Herbert", 412, false);
 
 displayBooks();
