@@ -21,6 +21,12 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
+
+    background: 
+        url(img/header-left.svg) left top / auto 100% no-repeat,
+        url(img/header-right.svg) right top / auto 100% no-repeat,
+        #234a30
+    ;
 }
 
 .logo {
